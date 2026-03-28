@@ -1,0 +1,8 @@
+FROM python:3.10-slim
+WORKDIR /app
+# Ganti bagian ini 👇
+COPY service-a/app.py .
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+EXPOSE 80
+CMD ["python", "app.py"]
